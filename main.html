@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Priority ToDo</title>
+</head>
+<body>
+
+    <h1>Priority ToDo App</h1>
+
+    <form method="POST">
+
+        <input type="text" name="task" placeholder="Task">
+        <br><br>
+
+        <select name="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Add</button>
+
+    </form>
+
+    <hr>
+
+    {% for t in tasks %}
+
+        <h3>{{ t.task }}</h3>
+        <p>Priority: {{ t.priority }}</p>
+
+        <a href="/delete/{{ loop.index0 }}">Delete</a>
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>
